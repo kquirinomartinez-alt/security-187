@@ -1,0 +1,21 @@
+# ============================================================
+# SECURITY — Protección de archivos (Apache). Requiere AllowOverride All (XAMPP lo trae activo).
+# ============================================================
+Options -Indexes
+
+# Carpetas internas (git, herramientas de desarrollo, instalador): no se abren desde el navegador
+<IfModule mod_alias.c>
+    RedirectMatch 404 "/(\.git[^/]*|\.claude|\.vscode|instalacion|base_de_datos|migraciones)(/|$)"
+</IfModule>
+
+# Respaldos de base de datos, documentación, código del gateway, servicios y logs: nunca deben descargarse por web
+# (También zips de parches/respaldos y hojas de cálculo: pueden traer el código completo o datos de alumnos)
+<FilesMatch "\.(sql|md|py|service|log|bak|sh|ini|txt|zip|rar|7z|xlsx|xls|csv|ods|doc|docx)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
