@@ -1,0 +1,9 @@
+# Esta carpeta es para la Raspberry Pi: Apache de la laptop NO debe servir nada de aquí
+# (contiene la configuración del tablero y, si se prueba en la laptop, su clave de sesión).
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
