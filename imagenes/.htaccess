@@ -1,0 +1,25 @@
+# Aquí solo van fotos: ningún script se ejecuta desde esta carpeta
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php|phtml|phar|php[0-9]|cgi|pl|py|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Las fotos son de alumnos (menores) y del personal: solo se ven con sesión iniciada.
+# Cada petición a imagenes/<archivo> la atiende foto.php (en la carpeta del proyecto),
+# que revisa la sesión antes de entregar la imagen.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} ^(.*/)imagenes/([^/]+)$
+    RewriteRule ^ %1foto.php?f=%2 [L]
+</IfModule>
+
+# Si el servidor no tiene mod_rewrite, mejor no mostrar nada que mostrarlo sin sesión
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
