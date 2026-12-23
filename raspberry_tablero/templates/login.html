@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SECURITY — Tablero de dirección</title>
+<!-- Mismas fuentes que SECURITY; si la Pi no tiene internet se usan las del sistema -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body data-espera="{{ espera|int }}">
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div id="particles"></div>
+
+<!-- Pantalla de carga (igual que SECURITY). No sale si la página regresa con un error. -->
+{% if not error and not espera %}
+<div id="splash">
+  <div class="splash-centro">
+    <div class="hex-wrap">
+      <svg class="hex-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle class="hex-ring" cx="70" cy="70" r="66"/>
+        <polygon class="hex-fill" points="70,14 116,42 116,98 70,126 24,98 24,42"/>
+        <polygon class="hex-path" points="70,14 116,42 116,98 70,126 24,98 24,42"/>
+        <circle class="hex-dot" cx="70"  cy="14"  r="3"/>
+        <circle class="hex-dot" cx="116" cy="42"  r="3"/>
+        <circle class="hex-dot" cx="116" cy="98"  r="3"/>
+        <circle class="hex-dot" cx="70"  cy="126" r="3"/>
+        <circle class="hex-dot" cx="24"  cy="98"  r="3"/>
+        <circle class="hex-dot" cx="24"  cy="42"  r="3"/>
+        <text class="hex-char" x="70" y="90" text-anchor="middle">⬡</text>
+      </svg>
+    </div>
+    <div class="splash-title">SECURITY 187</div>
+    <div class="splash-sub">Tablero de dirección — CBTIS 187</div>
+    <div class="splash-bars">
+      <div class="splash-bar"></div><div class="splash-bar"></div><div class="splash-bar"></div><div class="splash-bar"></div>
+      <div class="splash-bar"></div><div class="splash-bar"></div><div class="splash-bar"></div>
+    </div>
+    <div class="splash-progress"><div class="splash-progress-bar"></div></div>
+  </div>
+</div>
+{% endif %}
+
+<div id="login-wrap" class="{{ 'visible' if error or espera else '' }}">
+  <form class="login-card" id="form-login" method="post" action="{{ url_for('entrar') }}" autocomplete="on" novalidate>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+
+    <div class="card-logo">
+      <div class="card-hex">⬡</div>
+      <div class="card-title">SECURITY 187</div>
+      <div class="card-sub">CBTIS No. 187 · Tablero de dirección</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="form-group">
+      <label for="email">Correo institucional</label>
+      <div class="input-wrap">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9 -6"/></svg>
+        <input type="email" id="email" name="email" value="{{ email }}" placeholder="usuario@cbtis187.edu.mx" autocomplete="username">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Contraseña</label>
+      <div class="input-wrap">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/></svg>
+        <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password">
+        <button type="button" class="toggle-pass" id="toggle-pass" tabindex="-1" aria-pressed="false" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+          <!-- ojo tachado = oculta · ojo abierto = se ve (igual que SECURITY) -->
+          <svg class="ico oculta" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"/><path d="M3 3l18 18"/></svg>
+          <svg class="ico ver" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="error-msg {{ 'show' if error else '' }}" id="error-msg" role="alert">{{ error or '' }}</div>
+
+    <button type="submit" class="btn-login" id="btn-login">
+      <span class="btn-text">Iniciar sesión</span>
+      <span class="btn-spinner"></span>
+    </button>
+
+    <div class="login-footer">
+      <span>Solo Administrador y Directivo &nbsp;·&nbsp; Red de la escuela</span>
+    </div>
+  </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

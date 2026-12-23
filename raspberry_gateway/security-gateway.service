@@ -1,0 +1,21 @@
+[Unit]
+Description=SECURITY Gateway SMS (modem SIM7600G-H)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/security_gateway
+# Clave compartida: debe ser IGUAL a RASPBERRY_GATEWAY_TOKEN de includes/config.php.
+# Si cambias una, cambia la otra (genera otra con: python3 -c "import secrets;print(secrets.token_hex(24))")
+Environment=GATEWAY_TOKEN=CAMBIA_ESTA_CLAVE
+# Solo escucha dentro de la Pi; la laptop entra por nginx con HTTPS en el puerto 5443
+Environment=GATEWAY_HOST=127.0.0.1
+ExecStart=/usr/bin/python3 /home/pi/security_gateway/gateway_sms.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

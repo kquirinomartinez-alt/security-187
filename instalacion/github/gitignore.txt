@@ -1,0 +1,35 @@
+# Carpeta generada por herramientas/preparar_github.php
+# Claves de cada equipo
+includes/config.php
+*.crt
+*.key
+*.pem
+*.pub
+
+# Datos de alumnos, tutores y personal (menores de edad)
+imagenes/*
+!imagenes/.htaccess
+!imagenes/.gitkeep
+herramientas/pendientes/*
+!herramientas/pendientes/.htaccess
+!herramientas/pendientes/.gitkeep
+*.xlsx
+*.xls
+*.csv
+*.sql
+!base_de_datos/estructura.sql
+!migraciones/*.sql
+!raspberry_tablero/crear_usuario_lectura.sql
+
+# Paquetes, respaldos y archivos temporales
+*.zip
+*.rar
+*.7z
+*.bak
+*.log
+*.nuevo
+includes/mantenimiento.flag
+includes/manifiesto.json
+__pycache__/
+.claude/
+.vscode/

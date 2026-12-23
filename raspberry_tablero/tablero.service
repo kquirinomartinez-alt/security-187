@@ -1,0 +1,33 @@
+[Unit]
+Description=SECURITY 187 - Tablero de direccion
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/security_tablero
+# Base de datos de la laptop (usuario de SOLO LECTURA, ver crear_usuario_lectura.sql)
+Environment=DB_HOST=192.168.1.10
+Environment=DB_PORT=3306
+Environment=DB_USER=tablero
+Environment=DB_PASS=CAMBIA_ESTA_CLAVE
+Environment=DB_NAME=cbtis187
+# Solo escucha dentro de la Pi; desde la red se entra por nginx con HTTPS: https://<IP de la Pi>
+Environment=HOST=127.0.0.1
+Environment=PUERTO=8080
+Environment=DETRAS_DE_PROXY=1
+# Horarios (entrada-salida) y minutos de tolerancia antes de marcar "Faltó"
+Environment=MATUTINO=07:00-13:20
+Environment=VESPERTINO=13:30-19:40
+Environment=TOLERANCIA_MIN=20
+# Días de clase (1 = lunes ... 7 = domingo)
+Environment=DIAS_CLASE=1,2,3,4,5
+ExecStart=/usr/bin/python3 /home/pi/security_tablero/tablero.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

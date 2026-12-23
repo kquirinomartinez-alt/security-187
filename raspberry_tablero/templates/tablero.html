@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero de dirección · SECURITY 187</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tablero.css') }}">
+</head>
+<body>
+<header>
+  <div class="marca">⬡ SECURITY 187<small>Tablero de dirección · CBTis No. 187</small></div>
+  <div class="reloj"><b id="hora">--:--</b><small id="fecha">&nbsp;</small></div>
+  <div class="usuario">
+    <span>{{ usuario.nombre }}</span>
+    <form method="post" action="/salir"><button type="submit">Salir</button></form>
+  </div>
+</header>
+<main>
+  <div id="aviso"></div>
+  <div class="resumen" id="resumen" aria-label="Resumen de hoy"></div>
+  <div class="filtros">
+    <input id="buscar" type="search" placeholder="Buscar alumno o número de control" aria-label="Buscar alumno">
+    <select id="turno" aria-label="Turno">
+      <option value="">Todos los turnos</option><option>Matutino</option><option>Vespertino</option>
+    </select>
+    <span class="nota" id="nota"></span>
+  </div>
+  <div class="grupos" id="grupos"><div class="cargando">Cargando…</div></div>
+</main>
+
+<script src="{{ url_for('static', filename='js/tablero.js') }}"></script>
+</body>
+</html>
